@@ -27,19 +27,19 @@
 ## 🔁 동작 흐름
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360}} }%%
 flowchart TD
-    U["역명 + 노선 입력 → 「확인」"] --> M["MainActivity<br/>검색 버튼 처리"]
+    U["역명 + 노선 입력<br/>「확인」"] --> M["MainActivity<br/>검색 버튼 처리"]
     M --> S["Main.setStnCode()<br/>노선 코드 맵"]
     S --> Q["OkHttp GET<br/>realtimeStationArrival"]
     Q --> P["Gson 파싱<br/>realtimeArrivalList"]
     P --> CHK{"입력한 노선인가?"}
     CHK -->|"다른 노선"| SKIP["목록에서 제외"]
-    CHK -->|"같은 노선"| EXC{"종착역이 조회한 역인가?"}
+    CHK -->|"같은 노선"| EXC{"종착역이<br/>조회한 역인가?"}
     EXC -->|"예"| SKIP
-    EXC -->|"아니오"| CLS["상행·내선 / 하행·외선 분류"]
+    EXC -->|"아니오"| CLS["상행(내선) / 하행(외선)"]
     CLS --> TS["metroTimestamp<br/>열차 목록 보관"]
-    TS --> TV["TextViewPrintStream<br/>System.out → TextView"]
-    TV --> OUT["화면 출력<br/>열차번호 · 종착역 · 현재 위치 · 도착 예정 시간"]
+    TS --> TV["TextViewPrintStream<br/>System.out → TextView 출력"]
 ```
 
 ## 🔑 실행 전 준비
